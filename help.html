@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="brand">Help • Mini Finance Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[var(--bg)] text-[var(--fg)]">
+  <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span id="logoMark" class="inline-flex h-9 w-9 rounded-xl bg-[var(--primary)/10] items-center justify-center text-[var(--primary)]"></span>
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight" data-bind="brand">PennyWatch</h1>
+          <p class="text-xs text-slate-500" data-bind="tagline">Track the small, save big</p>
+        </div>
+      </div>
+      <nav class="flex gap-2">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-100">Dashboard</a>
+        <a href="history.html" class="px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-100">History</a>
+        <a href="reports.html" class="px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-100">Reports</a>
+        <a href="preferences.html" class="px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-100">Preferences</a>
+        <a href="help.html" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-[var(--primary)] text-white">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold mb-4">Quick Start</h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li>Open the Dashboard and add an expense: amount → category → optional vendor → note. Date defaults to today.</li>
+        <li>See <span class="font-medium">Today</span> list, <span class="font-medium">This Week</span> total, and <span class="font-medium">Category split</span> donut update instantly.</li>
+        <li>Go to <span class="font-medium">History</span> to filter by date range, category, amount, or text.</li>
+        <li>Use <span class="font-medium">Reports</span> for monthly totals and category breakdowns.</li>
+        <li>Use <span class="font-medium">Preferences</span> to export/import JSON and set up auto-save to a chosen .json file.</li>
+      </ol>
+      <img src="https://picsum.photos/1200/360" alt="Illustration" class="rounded-2xl shadow mt-6">
+    </section>
+
+    <section class="mt-6 grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold mb-3">Features</h3>
+        <ul class="space-y-2 text-slate-700">
+          <li>Fast entry with smart defaults</li>
+          <li>Daily and weekly insights</li>
+          <li>Charts with 7-day and monthly views</li>
+          <li>Powerful history filters</li>
+          <li>CSV and JSON export</li>
+          <li>Local-only data storage by default</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold mb-3">Data & Privacy</h3>
+        <p class="text-slate-700">Your data lives in your browser’s storage. Nothing is sent anywhere unless you export or set auto-save to a file you choose. You can delete data by clearing browser storage for this site.</p>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold mb-3">Budgets</h3>
+      <p class="text-slate-700">Weekly and monthly budgets are defined in <code>data/branding.json</code>. When a weekly category crosses ~80% of its limit, the Budget tips show a gentle warning.</p>
+      <pre class="bg-slate-50 rounded-xl p-3 text-xs overflow-x-auto text-slate-700">{
+  "budgets": {
+    "weekly": { "travel": 2000, "food": 1500, "misc": 1000 },
+    "monthly": { "utilities": 8000, "staff": 30000 }
+  }
+}</pre>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold mb-3">Export / Import</h3>
+      <ul class="list-disc list-inside space-y-2 text-slate-700">
+        <li><span class="font-medium">History → Export CSV/JSON</span> to share with your accountant.</li>
+        <li><span class="font-medium">Preferences → Export JSON</span> creates a full backup.</li>
+        <li><span class="font-medium">Preferences → Import JSON</span> restores a backup.</li>
+        <li><span class="font-medium">Auto-save</span> writes changes to your chosen file in supported browsers.</li>
+      </ul>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold mb-3">Troubleshooting</h3>
+      <ul class="space-y-2 text-slate-700">
+        <li><span class="font-medium">Dashboard looks empty</span>: Add a test expense for today and refresh.</li>
+        <li><span class="font-medium">Charts don’t draw</span>: Ensure the page width is not zero (avoid collapsed containers). Resize the window once.</li>
+        <li><span class="font-medium">Auto-save missing</span>: Requires File System Access API (Chromium-based browsers).</li>
+        <li><span class="font-medium">Wrong currency</span>: Edit <code>currency</code> in <code>data/branding.json</code>.</li>
+      </ul>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold mb-3">Keyboard Shortcuts</h3>
+      <ul class="grid sm:grid-cols-2 gap-2 text-slate-700">
+        <li><span class="font-medium">D</span> Go to Dashboard</li>
+        <li><span class="font-medium">H</span> Go to History</li>
+        <li><span class="font-medium">R</span> Go to Reports</li>
+        <li><span class="font-medium">P</span> Go to Preferences</li>
+        <li><span class="font-medium">Enter</span> Submit Quick Add</li>
+      </ul>
+      <p class="text-xs text-slate-500 mt-2">Shortcuts work when the page isn’t focused on a text input.</p>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold mb-3">FAQs</h3>
+      <div class="space-y-3 text-slate-700">
+        <p><span class="font-medium">Can I edit categories?</span> Yes, in <code>data/branding.json</code> update the <code>categories</code> array.</p>
+        <p><span class="font-medium">Can I change brand and colors?</span> Yes, edit <code>brand</code>, <code>tagline</code>, and <code>theme</code> in the same JSON.</p>
+        <p><span class="font-medium">Is this a PWA?</span> The manifest and service worker are included; you can register the SW later.</p>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold mb-3">Support</h3>
+      <p class="text-slate-700">
+        Email: <span data-bind="support.email">support@pennywatch.app</span><br>
+        Phone: <span data-bind="support.phone">+91 98765 43210</span><br>
+        Address: <span data-bind="support.address">MG Road, Kochi, Kerala</span>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="js/help.js"></script>
+</body>
+</html>
